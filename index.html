@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Поход в горы · Новогоднее мероприятие</title>
+<style>
+  :root{
+    --bg:#f7f1e7;
+    --bg-2:#ece2d0;
+    --card:#fffdf8;
+    --text:#3a342b;
+    --muted:#8a8172;
+    --accent:#c4572f;
+    --accent-dark:#a3442b;
+    --accent-soft:#f0e0d2;
+    --error:#c0392b;
+    --radius:18px;
+    --shadow:0 18px 45px rgba(80,55,40,.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+    color:var(--text);
+    background:linear-gradient(180deg,var(--bg-2) 0%,var(--bg) 55%,#fdf9f1 100%);
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+  }
+  .card{
+    width:100%;
+    max-width:480px;
+    background:var(--card);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    overflow:hidden;
+  }
+  .hero{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+    display:block;
+  }
+  .body{padding:28px 28px 32px}
+  .eyebrow{
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    font-size:11px;
+    color:var(--accent);
+    font-weight:600;
+  }
+  h1{font-size:26px;line-height:1.2;margin:8px 0 6px;color:inherit}
+  .sub{color:var(--muted);font-size:14px;line-height:1.5;margin-bottom:24px}
+  label{display:block;font-size:13px;font-weight:600;margin:16px 0 6px;color:var(--text)}
+  label .opt{color:var(--muted);font-weight:400;font-size:12px}
+  input[type=text],input[type=email]{
+    width:100%;
+    padding:13px 14px;
+    font-size:15px;
+    border:1.5px solid #e3d9c8;
+    border-radius:12px;
+    background:#fff;
+    color:var(--text);
+    outline:none;
+    transition:border-color .2s, box-shadow .2s;
+  }
+  input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(196,87,47,.15)}
+  input.error{border-color:var(--error);box-shadow:0 0 0 3px rgba(192,57,43,.12)}
+  .msg{font-size:12px;color:var(--error);margin-top:5px;min-height:0;display:none}
+  .msg.show{display:block}
+  .submit{
+    width:100%;
+    margin-top:26px;
+    padding:16px;
+    font-size:17px;
+    font-weight:700;
+    color:#fff;
+    background:linear-gradient(135deg,var(--accent),var(--accent-dark));
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    box-shadow:0 8px 18px rgba(196,87,47,.35);
+    transition:transform .15s, box-shadow .2s, filter .2s;
+  }
+  .submit:hover{filter:brightness(1.04);box-shadow:0 10px 22px rgba(196,87,47,.4)}
+  .submit:active{transform:translateY(1px)}
+  .note{margin-top:16px;font-size:12px;color:var(--muted);text-align:center}
+
+  /* Поздравление */
+  .success{display:none;text-align:center;padding:32px 28px 38px}
+  .success.active{display:block;animation:fade .5s ease}
+  .success .hero{margin:-32px -28px 0;width:calc(100% + 56px);height:200px}
+  .icon{width:72px;height:72px;margin:22px auto 14px;border-radius:50%;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;font-size:34px}
+  h2{font-size:24px;margin-bottom:8px}
+  .ok-text{color:var(--muted);font-size:15px;line-height:1.6}
+  .ok-text b{color:var(--accent)}
+  .ok-loc{margin-top:8px;font-size:14px;color:var(--text)}
+  .again{margin-top:24px;background:none;color:var(--accent);font-weight:600;border:1.5px solid var(--accent);padding:11px 22px;border-radius:12px;cursor:pointer}
+  .again:hover{background:var(--accent-soft)}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="card" id="card">
+  <img class="hero" src="hero-mountains.jpg" alt="Зимние горы">
+  <div class="body" id="formWrap">
+    <div class="eyebrow">Новогоднее мероприятие</div>
+    <h1>Поход в горы два дня</h1>
+    <p class="sub">Запишитесь на незабываемый зимний поход. Оставьте данные — и встречаемся на склонах!</p>
+
+    <form id="regForm" novalidate>
+      <label for="name">Имя</label>
+      <input type="text" id="name" autocomplete="name" placeholder="Как вас зовут?">
+      <div class="msg" id="nameMsg">Пожалуйста, укажите имя</div>
+
+      <label for="email">Почта</label>
+      <input type="email" id="email" autocomplete="email" placeholder="you@example.com">
+      <div class="msg" id="emailMsg">Укажите корректную почту</div>
+
+      <label for="location">Предложите вашу локацию <span class="opt">(необязательно)</span></label>
+      <input type="text" id="location" placeholder="Например: Приэльбрусье, Домбай…">
+
+      <button class="submit" type="submit">Пойду</button>
+      <p class="note">Запись визуальная, данные никуда не отправляются</p>
+    </form>
+  </div>
+
+  <div class="success" id="successWrap">
+    <img class="hero" src="hero-mountains.jpg" alt="Зимние горы">
+    <div class="icon">🏔️</div>
+    <h2>Вы записаны!</h2>
+    <p class="ok-text">Спасибо, <b id="okName">друг</b>, за регистрацию на новогодний поход в горы.<br>Ждём вас среди заснеженных вершин!</p>
+    <p class="ok-loc" id="okLoc"></p>
+    <button class="again" id="againBtn">Записать ещё одного</button>
+  </div>
+</div>
+
+<script>
+  var form = document.getElementById('regForm');
+  var name = document.getElementById('name');
+  var email = document.getElementById('email');
+  var location = document.getElementById('location');
+  var nameMsg = document.getElementById('nameMsg');
+  var emailMsg = document.getElementById('emailMsg');
+
+  function validEmail(v){
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+  }
+  function setErr(input, msg, on){
+    if(on){input.classList.add('error');msg.classList.add('show');}
+    else{input.classList.remove('error');msg.classList.remove('show');}
+  }
+
+  name.addEventListener('input',function(){setErr(name,nameMsg,false);});
+  email.addEventListener('input',function(){setErr(email,emailMsg,false);});
+
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var ok = true;
+    var nameV = name.value.trim();
+    var emailV = email.value.trim();
+    if(!nameV){setErr(name,nameMsg,true);ok=false;}
+    if(!emailV || !validEmail(emailV)){setErr(email,emailMsg,true);ok=false;}
+    if(!ok)return;
+
+    document.getElementById('okName').textContent = nameV;
+    var locV = location.value.trim();
+    document.getElementById('okLoc').textContent = locV ? 'Ваша локация: ' + locV : '';
+    document.getElementById('formWrap').style.display = 'none';
+    document.getElementById('successWrap').classList.add('active');
+  });
+
+  document.getElementById('againBtn').addEventListener('click',function(){
+    document.getElementById('successWrap').classList.remove('active');
+    document.getElementById('formWrap').style.display = '';
+    form.reset();
+    setErr(name,nameMsg,false);
+    setErr(email,emailMsg,false);
+    name.focus();
+  });
+</script>
+</body>
+</html>
